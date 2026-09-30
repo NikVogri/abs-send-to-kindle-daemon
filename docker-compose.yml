@@ -1,0 +1,13 @@
+services:
+  abs-auto-kindle:
+    build: .
+    image: abs-auto-kindle:latest
+    container_name: abs-auto-kindle
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Time to finish a send that is in progress before Docker kills the container.
+    stop_grace_period: 30s
